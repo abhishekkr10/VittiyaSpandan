@@ -1,0 +1,5 @@
+"use client";
+import { usePathname } from "next/navigation";
+import Link from "next/link";
+import { Activity, Building2, CheckCheck, LayoutDashboard } from "lucide-react";
+export default function Navbar(){const pathname=usePathname();return <aside className="sidebar"><Link className="brand" href="/"><Activity size={30}/><span>VittiyaSpandan<small>THE PULSE OF INCLUSION</small></span></Link><p className="eyebrow">PILOT WORKSPACE</p><nav>{[["/ldm-dashboard","LDM restoration view",LayoutDashboard],["/cbc-ops","Owner queues",Building2],["/field-pwa","Field interventions",CheckCheck]].map(([href,label,Icon])=>{const I=Icon as typeof Activity;return <Link key={String(href)} href={String(href)} aria-current={pathname===href||(pathname==="/"&&href==="/ldm-dashboard")?"page":undefined}><I size={18}/>{String(label)}</Link>;})}</nav><div className="privacy"><CheckCheck/><h3>Purpose before data.</h3><p>Synthetic tokens only. No Aadhaar, names or banking credentials.</p></div><small>Gorakhpur · Demonstration workspace</small></aside>;}
